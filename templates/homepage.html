@@ -1,0 +1,79 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header class="header-homepage">
+        <h2>
+            Retail Wonder
+        </h2>
+    </header>
+    <br>
+    <div class="next-to-each-other">
+        <div class="clothes-container">
+            <a href="view_item.html">
+                <img src="/static/item_1.png" alt="picture of a blacl hoddie with white embroidory" class="clothes-img">
+            </a>
+            <p>Hoodie</p>
+            <p>£9.95</p>
+        </div>
+    
+        <div class="clothes-container">
+            <a href="view_item.html">
+                <img src="/static/item_2.png" alt="picture of a teal tshirt with black angel wings on it" class="clothes-img">
+            </a>
+            <p>T-shirt</p>
+            <p>£15.55</p>
+        </div>
+    </div>
+
+    <div class="next-to-each-other">
+        <div class="clothes-container">
+            <a href="view_item.html">
+                <img src="/static/item_3.png" alt="picture of a grey long sleeve top with a lace top half" class="clothes-img">
+            </a>
+            <p>Jumper</p>
+            <p>£7.50</p>
+        </div>
+
+        <div class="clothes-container">
+            <a href="view_item.html">
+                <img src="/static/item_4.png" alt="picture of a black off shoulder tshirt with a guitar on it" class="clothes-img">
+            </a>
+            <p>Off sleeve top</p>
+            <p>£10.00</p>
+        </div>
+    </div>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="header-homepage">
+        <h2>Retail Wonder</h2>
+    </header>
+    <br>
+    <div class="next-to-each-other">
+        {% for clothes in clothes_list %}
+        <div class="clothes-container">
+            <a href="{{ url_for('view_item', item_id=clothes.id) }}">
+                <img src="{{ url_for('static', filename=clothes.image) }}" alt="{{ clothes.name }}" class="clothes-img">
+            </a>
+            <p>{{ clothes.name }}</p>
+            <p>£{{ "%.2f"|format(clothes.price) }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

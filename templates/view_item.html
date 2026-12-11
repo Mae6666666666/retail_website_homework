@@ -1,0 +1,50 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Item</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header class="header-homepage">
+        <h2>
+            Retail Wonder
+        </h2>
+    </header>
+    <div class="grouped-item">
+        <div class="one-container group-item">
+            <img src="{{ url_for('static', filename=clothes.image) }}" alt="{{ clothes.name }}">
+            <h3>Name</h3>
+            <h3>price</h3>
+        </div>
+        <button>
+            buy
+        </button>
+    </div>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ clothes.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="header-homepage">
+        <h2>Retail Wonder</h2>
+    </header>
+    <div class="grouped-item">
+        <div class="one-container group-item">
+            <img src="{{ url_for('static', filename=clothes.image) }}" alt="{{ clothes.name }}" class="clothes-img">
+            <h3>{{ clothes.name }}</h3>
+            <h3>£{{ "%.2f"|format(clothes.price) }}</h3>
+        </div>
+        <button>buy</button>
+        <a href="{{ url_for('homepage') }}">← back</a>
+    </div>
+</body>
+</html>

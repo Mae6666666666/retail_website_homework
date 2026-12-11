@@ -1,0 +1,59 @@
+body {
+    font-family: 'Comic Sans MS', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+button {
+    width: 80px;
+    background-color: rgb(151, 223, 80);
+    font-size: large;
+    font-family: 'Comic Sans MS';
+    font-weight: bold;
+    align-self: center;
+    border: none;
+    border-radius: 10px;
+}
+
+.header-homepage {
+    text-align: center;
+    font-size: larger;
+    background-color: rgb(106, 192, 192);
+    height: 50px;
+}
+
+.clothes-container {
+    background-color: pink;
+    margin: 10px;
+    padding: 10px;
+    height: 250px;
+    width: 150px;
+    text-align: center;
+}
+
+.clothes-img {
+    height: 150px;
+    width: 150px;
+}
+
+.next-to-each-other {
+    display: flex;
+}
+
+.one-container {
+    background-color: pink;
+    margin: 10px;
+    padding: 10px;
+    height: 250px;
+    width: 150px;
+    text-align: center;
+}
+
+.grouped-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.group-item {
+    align-items: center;
+    align-self: center;
+    align-content: center;
+}
